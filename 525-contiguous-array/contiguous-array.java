@@ -1,40 +1,29 @@
-
 class Solution {
     public int findMaxLength(int[] nums) {
+        
+        Map <Integer, Integer > map = new HashMap<>();
 
-        HashMap<Integer, Integer> map = new HashMap<>();
+        map.put(0,-1);
 
-        int sum = 0;
-        int maxLength = 0;
+        int prefixSum = 0;
+        int maxLen = 0;
+        for(int i = 0; i < nums.length; i++)
+        {
+            if(nums[i] == 0) prefixSum -- ;
+            else prefixSum++;
 
-        // Initially store prefix sum 0 at index -1
-        map.put(0, -1);
-
-        for (int i = 0; i < nums.length; i++) {
-
-            // Convert 0 into -1
-            if (nums[i] == 0) {
-                sum--;
-            } else {
-                sum++;
+            if(map.containsKey(prefixSum))
+            {
+                int len = i - map.get(prefixSum);
+                maxLen = Math.max(len, maxLen);
             }
 
-            // Check whether prefix sum already exists
-            if (map.containsKey(sum)) {
-
-                int oldIndex = map.get(sum);
-
-                int length = i - oldIndex;
-
-                maxLength = Math.max(maxLength, length);
-
-            } else {
-
-                // Store only the first occurrence
-                map.put(sum, i);
+            else{
+                map.put(prefixSum, i);
             }
+            
         }
 
-        return maxLength;
+        return maxLen;
     }
 }
